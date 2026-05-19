@@ -1,102 +1,72 @@
-# Paul's Pizza — Full Menu & Store Information
+# ThinkVerse AI — Company & Services Knowledge Base
 
-## Store Information
-- Name: Paul's Pizza
-- Phone: (555) 123-4567
-- Address: 123 Main Street
-- Hours: Monday-Thursday 11am-10pm, Friday-Saturday 11am-11pm, Sunday 12pm-9pm
-- Delivery radius: 5 miles
-- Minimum order for delivery: $15
-- Delivery fee: $3.99
-- Payment: Cash, Visa, Mastercard, Amex, contactless
+## Company Overview
+- Name: ThinkVerse AI Agency
+- Website: thinkverseai.ca
+- Focus: Custom AI automation solutions for businesses
+- Languages supported: English and Arabic
+- Response time for consultations: within 24 hours of contact form submission
 
-## Pizza Sizes & Base Prices
-- Small (10 inch): from $9.99 — feeds 1-2 people
-- Medium (12 inch): from $12.99 — feeds 2-3 people
-- Large (14 inch): from $15.99 — feeds 3-4 people
+## Services
 
-## Pizzas
-- Margherita: Fresh tomato sauce, mozzarella, basil. Small $9.99, Medium $12.99, Large $15.99
-- Pepperoni: Tomato sauce, mozzarella, pepperoni slices. Small $10.99, Medium $13.99, Large $16.99
-- BBQ Chicken: BBQ sauce, grilled chicken, red onion, cheddar. Small $12.99, Medium $15.99, Large $18.99
-- Meat Lovers: Pepperoni, sausage, bacon, ham, mozzarella. Small $13.99, Medium $16.99, Large $19.99
-- Veggie Supreme: Tomato sauce, bell peppers, mushrooms, olives, onion. Small $10.99, Medium $13.99, Large $16.99. Vegan available.
-- Hawaiian: Tomato sauce, mozzarella, ham, pineapple. Small $10.99, Medium $13.99, Large $16.99
-- Buffalo Chicken: Buffalo sauce, chicken, blue cheese, celery. Small $12.99, Medium $15.99, Large $18.99
-- Four Cheese: Mozzarella, cheddar, parmesan, gorgonzola. Small $11.99, Medium $14.99, Large $17.99
-- Mushroom Truffle: Truffle oil, mixed mushrooms, parmesan, arugula. Small $13.99, Medium $16.99, Large $19.99
-- Spicy Diavola: Spicy tomato sauce, salami, chilli flakes, mozzarella. Small $12.99, Medium $15.99, Large $18.99
-- Build Your Own: Choose your base, sauce, cheese and toppings. Small $10.99, Medium $13.99, Large $16.99
+### 1. Voice Agents
+- Human-like conversational AI for customer support, sales, and lead qualification
+- Natural intonation, low latency, handles complex multi-turn conversations
+- Bilingual support: English and Arabic
+- Built on LiveKit real-time WebRTC infrastructure with D-ID avatar technology
+- Use cases: customer support hotlines, sales qualification, appointment booking, FAQ automation
+- Technologies: NLP, TTS (Text-to-Speech), STT (Speech-to-Text), WebRTC, AI Avatar
+- Live demo: https://pizzadelivery.thinkverseai.ca
+- Pricing: Custom — book a consultation
 
-## Crust Options
-- Classic Hand-Tossed: Our signature dough, light and airy. No extra charge.
-- Thin & Crispy: Extra-thin for a crunchier bite. No extra charge.
-- Thick Pan: Deep-dish style, fluffy and filling. Add $1.00 small, $1.50 medium, $2.00 large.
-- Stuffed Crust: Cheese-filled crust edge. Add $2.00 small, $2.50 medium, $3.00 large.
-- Whole Wheat: Nutty flavour, higher fibre. Add $1.00 small, $1.50 medium, $2.00 large.
-- Gluten-Free: Rice flour base, available small and medium only. Add $2.50 small, $3.00 medium.
-- Cauliflower: Low-carb cauliflower crust, available small and medium only. Add $2.50 small, $3.00 medium.
+### 2. RAG Agents (Retrieval-Augmented Generation)
+- Connects your private business data to large language models for accurate answers
+- Can index: PDFs, websites, databases, internal wikis, product manuals, knowledge bases
+- Responses are grounded in your actual documents — no hallucinations
+- Keeps answers current as your data updates
+- Technologies: Vector DB, LLM, Knowledge Base, Embeddings, Semantic Search
+- Live demo: https://windmason.thinkverseai.ca
+- Pricing: Custom — book a consultation
 
-## Sauce Options (base sauce, included in price)
-- Classic Tomato: Rich, herby, slightly sweet. Vegan.
-- BBQ: Smoky, tangy, sweet. Vegan.
-- Garlic White: Creamy garlic béchamel.
-- Buffalo: Tangy hot sauce base. Vegan. Medium heat.
-- Pesto: Basil, pine nuts, parmesan.
-- Truffle Oil: Earthy, luxurious finish. Vegan.
-- Spicy Arrabbiata: Tomato with chilli and garlic. Vegan. Hot.
-- Olive Oil & Garlic: Light, fragrant base. Vegan.
+### 3. Digital Marketing Automation
+- Automated Facebook and social media marketing workflows
+- AI-driven ad targeting and budget optimization to maximize ROI
+- Lead generation, nurturing, and follow-up automation
+- Multi-platform coverage: Facebook, Instagram, and other social channels
+- Measurable results: clients report 3x improvement in lead generation efficiency
+- Technologies: AI Automation, Ad Management APIs, CRM Integration
+- Live demo: https://adautomation.thinkverseai.ca
+- Pricing: Custom — book a consultation
 
-## Toppings (add to any pizza)
-Cheese toppings: Extra Mozzarella (+$1.00/$1.50/$2.00), Cheddar (+$1.00/$1.50/$2.00), Gorgonzola (+$1.50/$2.00/$2.50)
-Meat toppings: Pepperoni (+$1.50/$2.00/$2.50), Italian Sausage (+$1.50/$2.00/$2.50), Grilled Chicken (+$2.00/$2.50/$3.00), Bacon (+$1.50/$2.00/$2.50), Anchovies (+$1.00/$1.50/$2.00)
-Veggie toppings (all vegan): Bell Peppers (+$0.75/$1.00/$1.25), Mushrooms (+$0.75/$1.00/$1.25), Red Onion (+$0.50/$0.75/$1.00), Black Olives (+$0.75/$1.00/$1.25), Jalapeños (+$0.50/$0.75/$1.00), Sun-dried Tomato (+$1.00/$1.25/$1.50), Pineapple (+$0.75/$1.00/$1.25), Arugula (+$0.75/$1.00/$1.25), Spinach (+$0.75/$1.00/$1.25)
+### 4. AI Schedulers
+- Intelligent booking and appointment management systems
+- Handles multi-timezone scheduling without conflicts or errors
+- Automated reminders, waitlist management, and calendar integrations
+- Can enforce complex booking rules, staff availability, and service durations
+- Technologies: Calendar APIs, AI Logic, Automation Workflows
+- Live demo: https://luxsaloon.thinkverseai.ca
+- Pricing: Custom — book a consultation
 
-## Sides
-- Garlic Bread: 4 slices, herb butter. $4.99. Vegan.
-- Garlic Bread with Cheese: 4 slices, mozzarella. $5.99.
-- Chicken Wings 6pc: Choice of BBQ, Buffalo, or Plain sauce. $8.99.
-- Chicken Wings 12pc: Choice of BBQ, Buffalo, or Plain sauce. $15.99.
-- Mozzarella Sticks 6pc: Served with marinara dip. $6.99.
-- Caesar Salad: Romaine, croutons, parmesan. $7.99.
-- Garden Salad: Mixed greens, tomato, cucumber. $6.99. Vegan.
-- Loaded Fries: Cheese sauce, bacon, sour cream. $6.99.
-- Sweet Potato Fries: Lightly seasoned. $4.99. Vegan.
+### 5. Custom AI Solutions
+- Bespoke AI development tailored to unique business requirements
+- Capabilities: computer vision, predictive analytics, document processing, workflow automation
+- Enterprise-grade, scalable architectures from prototype to production
+- Full-stack delivery: strategy, development, deployment, and ongoing support
+- Pricing: Custom — book a consultation
 
-## Dipping Sauces
-- Marinara $0.99 (Vegan), Ranch $0.99, Blue Cheese $0.99, Garlic Aioli $0.99, BBQ Sauce $0.99 (Vegan), Hot Sauce $0.99 (Vegan)
+## Pricing Policy
+All services are priced on a custom basis depending on project scope, complexity, and business requirements.
+There are no fixed pricing tiers — every solution is built specifically for the client.
+To get a quote: fill out the contact form at thinkverseai.ca. The team will reach out within 24 hours.
 
-## Drinks
-- Coca-Cola can 355ml: $1.99
-- Diet Coke can 355ml: $1.99
-- Sprite can 355ml: $1.99
-- Water bottle 500ml: $1.49
-- Sparkling Water 500ml: $1.49
-- Fresh Lemonade 16oz: $3.49
-- Iced Tea 16oz (sweet or unsweetened): $2.99
-- Craft Root Beer 355ml: $2.49
+## Why ThinkVerse AI?
+- Rapid deployment — from concept to live in days, not months
+- Bilingual capabilities — English and Arabic support out of the box
+- Proven results: 70% reduction in customer support response times, 3x lead generation improvement
+- Nothing off-the-shelf — every solution is custom-built for your business
+- End-to-end ownership: strategy, development, deployment, and support
 
-## Desserts
-- Chocolate Brownie: Warm, with vanilla ice cream. $5.99.
-- Tiramisu: Classic Italian dessert. $5.99.
-- Nutella Calzone: Folded dough with Nutella filling. $6.99.
-- Gelato 2 scoops: Vanilla, chocolate, or strawberry. $4.99.
-- Cannoli 2pc: Ricotta-filled pastry shells. $4.99.
-
-## Deals & Combos
-- Family Feast: 2 Large Pizzas + Garlic Bread + 4 Cans. $44.99 (save $15).
-- Date Night: 1 Medium Pizza + Salad + 2 Drinks + Dessert. $29.99 (save $8).
-- Lunch Special: 1 Small Pizza + Side + Can, Monday-Friday 11am-3pm. $14.99 (save $6).
-- Party Pack: 4 Large Pizzas + 2 Garlic Bread + 8 Cans. $84.99 (save $27).
-- Wings & Pizza: 1 Large Pizza + 12 Wings + Dipping Sauce. $34.99 (save $9).
-- Veggie Lovers: 2 Medium Veggie Pizzas + Garden Salad. $27.99 (save $7).
-- Tuesday BOGO: Buy 1 Large Pizza, get 1 Medium free. Tuesdays only.
-- Student Deal: 1 Medium Pizza + Can with valid student ID. $12.99 (save $5).
-
-## Allergen & Dietary Info
-- Gluten-free crust available (small and medium only, prepared in shared kitchen)
-- Vegan cheese available on request (add $1.50)
-- Nut-free kitchen — no nuts used in any recipes
-- All meat products are halal
-- Vegetarian options are clearly marked
-- Full allergen information available on request
+## Booking a Consultation
+To get started, fill out the contact form on the ThinkVerse AI website (thinkverseai.ca).
+The team will respond within 24 hours to schedule a discovery call.
+There is no commitment required for the initial consultation.
