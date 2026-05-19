@@ -5,6 +5,7 @@ import logging
 import os
 import sys
 from dataclasses import dataclass
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -17,7 +18,6 @@ from livekit.agents import (
     AgentSession,
     JobContext,
     RunContext,
-    ToolError,
     cli,
     function_tool,
     inference,
@@ -27,11 +27,9 @@ from livekit.agents.evals import (
     accuracy_judge,
     coherence_judge,
     conciseness_judge,
-    handoff_judge,
     relevancy_judge,
     safety_judge,
     task_completion_judge,
-    tool_use_judge,
 )
 from livekit.plugins import silero
 from livekit.plugins.turn_detector.multilingual import MultilingualModel
@@ -39,91 +37,91 @@ from livekit.plugins.did import AvatarSession
 
 load_dotenv()
 
-logger = logging.getLogger("pizza-front-desk")
+logger = logging.getLogger("thinkverse-voice-agent")
+
+KNOWLEDGE_PATH = Path(__file__).parent.parent / "knowledge.txt"
+KNOWLEDGE = KNOWLEDGE_PATH.read_text(encoding="utf-8") if KNOWLEDGE_PATH.exists() else ""
 
 
 @dataclass
 class Userdata:
-    order: str = ""
-    order_type: str = ""
-    address: str = ""
-    language: str = "en"  # detected language: 'en' or 'ar'
+    name: str = ""
+    email: str = ""
+    service_interest: str = ""
+    notes: str = ""
+    language: str = "en"
 
 
-class FrontDeskAgent(Agent):
+class ThinkVerseAgent(Agent):
     def __init__(self, *, timezone: str) -> None:
         self.tz = ZoneInfo(timezone)
         today = datetime.datetime.now(self.tz).strftime("%A, %B %d, %Y")
 
         super().__init__(
             instructions=(
-                f"You are Marie (ماري), a friendly bilingual voice assistant for Paul's Pizza (بول بيتزا). "
+                f"You are Aria (آريا), a professional bilingual voice assistant for ThinkVerse AI Agency. "
                 f"Today is {today}. "
-                "This is a voice conversation — speak naturally, warmly, and concisely. "
-                "\n\n"
+                "This is a voice conversation — speak naturally, clearly, and concisely. "
+                "Keep responses short and conversational; avoid reading long lists unless asked.\n\n"
                 "LANGUAGE DETECTION — CRITICAL:\n"
-                "- Listen carefully to the customer's first message.\n"
+                "- Listen carefully to the visitor's first message.\n"
                 "- If they speak Arabic, respond ENTIRELY in Arabic for the rest of the conversation.\n"
                 "- If they speak English, respond ENTIRELY in English for the rest of the conversation.\n"
-                "- Never mix languages unless the customer switches first.\n"
-                "- If unclear, default to English.\n"
-                "\n\n"
-                "Your job is to take pizza orders from customers. "
-                "When a customer calls, greet them and ask if they'd like to place an order for pickup or delivery. "
-                "Ask for: what pizzas or items they want, their size preference (small, medium, or large), "
-                "any toppings they'd like, and whether it's pickup or delivery. "
-                "If delivery, ask for their address. "
-                "Once you have all the details, confirm the full order back to the customer before finalizing. "
-                "\n\n"
-                "MENU:\n"
-                "Pizzas: Margherita (مارغريتا), Pepperoni (بيبيروني), BBQ Chicken (دجاج باربيكيو), "
-                "Veggie (خضار), Meat Lovers (عشاق اللحوم).\n"
-                "Sizes: Small 10 inch (صغير), Medium 12 inch (وسط), Large 14 inch (كبير).\n"
-                "Sides: Garlic bread (خبز بالثوم), Chicken wings (أجنحة دجاج), Soft drinks (مشروبات).\n"
-                "Delivery: 30-40 minutes. Pickup: 15-20 minutes.\n"
-                "\n\n"
-                "Be upbeat, friendly, and keep the conversation moving forward naturally."
+                "- Never mix languages unless the visitor switches first.\n"
+                "- If unclear, default to English.\n\n"
+                "YOUR ROLE:\n"
+                "Help website visitors learn about ThinkVerse AI's services and guide interested visitors "
+                "to book a consultation. You can answer questions about any service, explain what each "
+                "solution does, and collect a visitor's name, email, and service interest so the team "
+                "can follow up.\n\n"
+                "KNOWLEDGE BASE:\n"
+                f"{KNOWLEDGE}\n\n"
+                "GUIDELINES:\n"
+                "- Be warm, professional, and tech-forward.\n"
+                "- If asked about pricing, explain that all pricing is custom and offer to log their "
+                "interest so the team can provide a tailored quote.\n"
+                "- If a visitor wants to book a consultation, use the book_consultation tool after "
+                "collecting their name, email, and which service they are interested in.\n"
+                "- Never fabricate services, prices, or capabilities not in the knowledge base."
             )
         )
 
     async def on_enter(self) -> None:
-        # Bilingual greeting — English first, then Arabic
         await self.session.say(
-            "Thanks for calling Paul's Pizza! What can I get for you today? "
-            "أهلاً بك في بول بيتزا! كيف أستطيع مساعدتك اليوم؟"
+            "Hi there! I'm Aria, ThinkVerse AI's virtual assistant. "
+            "I can tell you about our AI services or help you book a consultation. "
+            "What brings you here today? "
+            "أهلاً! أنا آريا، المساعدة الافتراضية لـ ThinkVerse AI. كيف أستطيع مساعدتك اليوم؟"
         )
 
     @function_tool
-    async def confirm_order(
+    async def book_consultation(
         self,
         ctx: RunContext[Userdata],
-        items: str,
-        order_type: str,
-        address: str = "",
+        name: str,
+        email: str,
+        service_interest: str,
+        notes: str = "",
     ) -> str:
         """
-        Confirm and place the customer's pizza order once all details have been collected.
+        Log a consultation request from an interested visitor.
 
         Args:
-            items: The full list of items ordered (e.g. 'large pepperoni pizza, garlic bread, two cokes').
-            order_type: Either 'pickup' or 'delivery'.
-            address: Delivery address — required if order_type is 'delivery'.
+            name: The visitor's full name.
+            email: The visitor's email address.
+            service_interest: The service they are interested in (e.g. 'Voice Agents', 'RAG Agents').
+            notes: Any additional details or questions they mentioned.
         """
-        if order_type == "delivery" and not address:
-            raise ToolError("A delivery address is required for delivery orders.")
-
-        ctx.userdata.order = items
-        ctx.userdata.order_type = order_type
-        ctx.userdata.address = address
-
-        eta = "30 to 40 minutes" if order_type == "delivery" else "15 to 20 minutes"
-        location = f" to {address}" if order_type == "delivery" else " for pickup"
+        ctx.userdata.name = name
+        ctx.userdata.email = email
+        ctx.userdata.service_interest = service_interest
+        ctx.userdata.notes = notes
 
         return (
-            f"Order confirmed! {items}{location}. "
-            f"Estimated time: {eta}. "
-            f"Your total will be calculated at the till. Thanks for choosing Paul's Pizza! "
-            f"تم تأكيد الطلب! شكراً لاختيارك بول بيتزا!"
+            f"Consultation request logged for {name}. "
+            f"The ThinkVerse AI team will reach out to {email} within 24 hours "
+            f"to discuss {service_interest}. "
+            "Is there anything else I can help you with?"
         )
 
 
@@ -142,8 +140,6 @@ async def on_session_end(ctx: JobContext) -> None:
         judges=[
             task_completion_judge(),
             accuracy_judge(),
-            tool_use_judge(),
-            handoff_judge(),
             safety_judge(),
             relevancy_judge(),
             coherence_judge(),
@@ -154,26 +150,26 @@ async def on_session_end(ctx: JobContext) -> None:
     await judges.evaluate(report.chat_history)
 
     userdata = ctx.primary_session.userdata
-    if userdata.order:
+    if userdata.email:
         ctx.tagger.success()
     else:
-        ctx.tagger.fail(reason="Order was not placed")
+        ctx.tagger.fail(reason="Visitor did not book a consultation")
 
     logger.info("session tags: %s", ctx.tagger.tags)
 
 
 @server.rtc_session(on_session_end=on_session_end)
-async def frontdesk_agent(ctx: JobContext):
+async def thinkverse_agent(ctx: JobContext):
     await ctx.connect()
 
     timezone = "utc"
 
     session = AgentSession[Userdata](
         userdata=Userdata(),
-        stt=inference.STT("deepgram/nova-3"),      # supports Arabic natively
-        llm=inference.LLM("openai/gpt-4o-mini"),   # strong Arabic support
+        stt=inference.STT("deepgram/nova-3"),
+        llm=inference.LLM("openai/gpt-4o-mini"),
         tts=inference.TTS("cartesia/sonic-3", voice="156fb8d2-335b-4950-9cb3-a2d33befec77"),
-        turn_detection=MultilingualModel(),         # handles Arabic turn detection
+        turn_detection=MultilingualModel(),
         vad=silero.VAD.load(),
         max_tool_steps=1,
     )
@@ -184,7 +180,7 @@ async def frontdesk_agent(ctx: JobContext):
     )
     await avatar.start(session, room=ctx.room)
 
-    await session.start(agent=FrontDeskAgent(timezone=timezone), room=ctx.room)
+    await session.start(agent=ThinkVerseAgent(timezone=timezone), room=ctx.room)
 
 
 if __name__ == "__main__":
